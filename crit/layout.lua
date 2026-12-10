@@ -7,8 +7,8 @@ local M = {}
 local h_window_change_size = hash("window_change_size")
 local h_size = hash("size")
 
-local design_width = tonumber(sys.get_config("display.width", "960"))
-local design_height = tonumber(sys.get_config("display.height", "640"))
+local design_width = sys.get_config_number("display.width", "960")
+local design_height = sys.get_config_number("display.height", "640")
 
 M.design_width = design_width
 M.design_height = design_height

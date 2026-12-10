@@ -5,7 +5,7 @@
 local sys_config = require "crit.sys_config"
 
 local function load_from_resource()
-  local file = sys.load_resource(sys.get_config("crit.env_file", "/_env/env.lua"))
+  local file = sys.load_resource(sys.get_config_string("crit.env_file", "/_env/env.lua"))
   if not file then return {} end
   local chunk, error = loadstring(file or "")
   if not chunk then
@@ -46,7 +46,7 @@ local function load_from_parameters(env)
 end
 
 local function load_from_save(env)
-  local game_name = sys.get_config("project.title")
+  local game_name = sys.get_config_string("project.title")
   local save_path = sys.get_save_file(game_name, "env.lua")
 
   local f = io.open(save_path)
@@ -72,7 +72,7 @@ end
 
 local debug = sys_config.debug
 local function config_enabled(config_key)
-  local value = sys.get_config(config_key .. (debug and "_debug" or "_release"), debug and "1" or "0")
+  local value = sys.get_config_string(config_key .. (debug and "_debug" or "_release"), debug and "1" or "0")
   return value == "1" or value == "true"
 end
 

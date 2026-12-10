@@ -2,7 +2,7 @@ local table_util = require "crit.table_util"
 
 local M = {}
 
-local game_name = sys.get_config("project.title")
+local game_name = sys.get_config_string("project.title")
 
 function M.get_save_file(name)
   return sys.get_save_file(game_name, name)

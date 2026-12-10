@@ -89,8 +89,8 @@ local function value_to_action_id(directions, x, y)
   end
 end
 
-local repeat_delay = tonumber(sys.get_config("input.repeat_delay", "0.5"))
-local repeat_interval = tonumber(sys.get_config("input.repeat_interval", "0.2"))
+local repeat_delay = sys.get_config_number("input.repeat_delay", "0.5")
+local repeat_interval = sys.get_config_number("input.repeat_interval", "0.2")
 local convert_action_recursed = false
 
 local function make_stick(stick_index, gamepad)
